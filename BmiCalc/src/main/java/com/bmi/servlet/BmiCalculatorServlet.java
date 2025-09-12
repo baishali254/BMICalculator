@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import com.bmi.dao.BmiDao;
@@ -27,12 +28,24 @@ public class BmiCalculatorServlet extends HttpServlet {
     
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
+		response.setHeader("Access-Control-Allow-Origin","*");
+		response.setHeader("Access-Control-Allow-Methods","GET");
+		response.setHeader("Access-Control-Allow-Headers","Content-Type");
 		if(request.getParameter("getAll")!=null) {
 			BmiDao bmiDao=new BmiDao();
 			List<BmiData> bmiDataList=bmiDao.getAllBmiData();
+			JSONArray jsonArray=new JSONArray();
+			for(BmiData bmi:bmiDataList) {
+				JSONObject obj=new JSONObject();
+				obj.put("name",bmi.getName());
+				obj.put("weight",bmi.getWeight());
+				obj.put("height",bmi.getHeight());
+				obj.put("bmi",bmi.getBmi());
+				jsonArray.put(obj);
+				
+			}
 			JSONObject jsonObject=new JSONObject();
-			jsonObject.put("bmiDatalist",bmiDataList);
+			jsonObject.put("bmiDatalist",jsonArray);
 			response.setContentType("application/json");
 			
 			PrintWriter out=response.getWriter();
