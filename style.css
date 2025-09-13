@@ -1,0 +1,21 @@
+form{
+    width:50%;
+    margin:40px auto;
+    padding:20px;
+    border:1px solid #ccc;
+    border-radius: 10px;
+    font-size: large;
+
+}
+body{
+    background-color:azure;
+}
+h1{
+    text-align: center;
+}
+.btn{
+    text-align: center;
+}
+#bmiResult{
+    text-align: center;
+}
